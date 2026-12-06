@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 custom-data="custom-heading">DOM Manipulation</h1>
+    <button onclick="updateDom()">Update DOM</button>
+    <!-- <button onclick="changeDom()">Change DOM</button> -->
+    <script>
+      let headingControl = document.querySelector("h1");
+
+      function updateDom() {
+        headingControl.innerText = "Update DOM";
+        headingControl.style.color = "green";
+        headingControl.setAttribute("id", "heading");
+        headingControl.setAttribute("title", "heading");
+
+        // console.log(headingControl);
+
+        console.log(headingControl.getAttribute("custom-data"));
+        headingControl.classList.add("one");
+        headingControl.classList.add("style");
+        headingControl.classList.toggle("two");
+        headingControl.classList.remove("one");
+      }
+
+      //   function changeDom() {
+      //     headingControl.innerText = "Change DOM";
+      //     console.log(headingControl);
+      //   }
+    </script>
+  </body>
+</html>

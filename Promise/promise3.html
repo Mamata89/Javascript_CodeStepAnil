@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="handleLogin()">Click</button>
+    <script>
+      function userLogin() {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            resolve({ login: true, id: 100 });
+          }, 1000);
+        });
+      }
+      function tokenLogin() {
+        return new Promise((resolve, reject) => {
+          setTimeout(() => {
+            // resolve({ tokin: "#$12$" });
+            reject({ tokin: "#$12$" }); // Promise.allSettled Example
+          }, 2000);
+        });
+      }
+
+      function handleLogin() {
+        const loginPromise = userLogin();
+        const tokenPromise = tokenLogin();
+
+        // Promise.all([loginPromise, tokenPromise]).then((result) => {
+        //   console.log(result);
+        // });
+
+        // Promise.race([loginPromise, tokenPromise]).then((result) =>
+        //   console.log(result),
+        // );
+
+        // Promise.allSettled([loginPromise, tokenPromise]).then((result) =>
+        //   console.log(result),
+        // );
+
+        /*----handling catch()----*/
+        loginPromise
+          .then((result) => {
+            if (result.login) {
+              console.log("Go To Profile Page");
+            } else {
+              consoel.log("Try Again");
+            }
+          })
+          .catch((error) => console.log(error));
+      }
+    </script>
+  </body>
+</html>

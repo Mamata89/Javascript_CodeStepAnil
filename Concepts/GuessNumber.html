@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2>Guess Numver Betwwen 0 -100</h2>
+    <h2>Result: <span id="result"></span></h2>
+    <input type="number" placeholder="Enter Number" id="input" />
+    <button id="guess">Guess</button>
+    <h3>Total Clcik <span id="clicks">0</span></h3>
+
+    <script>
+      const inputEl = document.querySelector("#input");
+      const resultEl = document.querySelector("#result");
+      const guessEl = document.querySelector("#guess");
+      const totalEl = document.querySelector("#clicks");
+      let randomNumber = Math.floor(Math.random() * 100);
+      let clicks = 0;
+      console.log(randomNumber);
+      guessEl.addEventListener("click", () => {
+        let input = inputEl.value;
+        clicks++;
+        totalEl.innerHTML = clicks;
+        if (input == randomNumber) {
+          resultEl.innerHTML = "You Win";
+        } else if (input > randomNumber) {
+          resultEl.innerHTML = "Try Lower Number";
+        } else if (input < randomNumber) {
+          resultEl.innerHTML = "Try Higher Number";
+        }
+        console.log(input);
+      });
+    </script>
+  </body>
+</html>

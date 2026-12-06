@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="getApiCall()">Get API Call</button>>
+    <button onclick="abortApiCall()">Abort API Call</button>
+    <script>
+      const controller = new AbortController();
+      const signal = controller.signal;
+      async function getApiCall() {
+        setTimeout(() => {
+          controller.abort();
+        }, 1000);
+        console.log("clciked");
+        try {
+          let url = "https://jsonplaceholder.typicode.com/posts";
+          let response = await fetch(url, { signal });
+          response = await response.json();
+          console.log("response", response);
+        } catch (error) {
+          console.log(error.message);
+        }
+      }
+
+      function abortApiCall() {
+        controller.abort();
+      }
+    </script>
+  </body>
+</html>

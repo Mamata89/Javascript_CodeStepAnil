@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Theme Manager</title>
+  </head>
+  <body>
+    <button onclick="setCookie('dark')">Set Dark Theme</button>
+    <button onclick="setCookie('light')">Set Light Theme</button>
+    <button onclick="displayCookies()">Display</button>
+    <button onclick="setExpiry()">Set Expiry</button>
+    <button onclick="clearCookies()">Clear</button>
+
+    <p id="output"></p>
+
+    <script>
+      // 1. Apply the theme immediately when the page loads
+      window.onload = handleTheme;
+
+      function handleTheme() {
+        if (document.cookie.includes("theme=dark")) {
+          document.body.style.backgroundColor = "black";
+          document.body.style.color = "white";
+        } else {
+          document.body.style.backgroundColor = "white";
+          document.body.style.color = "black";
+        }
+      }
+
+      function setCookie(theme) {
+        // Removed spaces around '=' so it cleanly saves as "theme=dark"
+        document.cookie = `theme=${theme}; path=/`;
+        handleTheme();
+        console.log("clciked", theme);
+      }
+
+      // 2. Display all current cookies
+      function displayCookies() {
+        const output = document.getElementById("output");
+        output.innerText = document.cookie
+          ? `Active Cookies: ${document.cookie}`
+          : "No cookies found.";
+      }
+
+      // 3. Set an expiry (e.g., 7 days from now) on the current theme
+      function setExpiry() {
+        const currentTheme = document.cookie.includes("theme=dark")
+          ? "dark"
+          : "light";
+        const date = new Date();
+        date.setTime(date.getTime() + 7 * 24 * 60 * 60 * 1000); // 7 days in milliseconds
+
+        document.cookie = `theme=${currentTheme}; expires=${date.toUTCString()}; path=/`;
+        alert(`Expiry set to: ${date.toUTCString()}`);
+      }
+
+      // 4. Clear the cookie by setting its expiry date to the past
+      function clearCookies() {
+        document.cookie =
+          "theme=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        handleTheme(); // Reset visual theme back to light
+        displayCookies();
+      }
+    </script>
+  </body>
+</html>

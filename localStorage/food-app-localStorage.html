@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food App</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f8f9fa;
+        color: #212529;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 16px;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        color: #e65100;
+        font-size: 1.8rem;
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        max-width: 360px;
+        padding: 10px 14px;
+        border: 1px solid #ced4da;
+        border-radius: 8px;
+        font-size: 1rem;
+        background-color: #fff;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      input[type="text"]:focus,
+      input[type="number"]:focus {
+        outline: none;
+        border-color: #e65100;
+        box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.15);
+      }
+
+      button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          transform 0.1s;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      body > button {
+        width: 100%;
+        max-width: 360px;
+        background-color: #e65100;
+        color: #fff;
+      }
+
+      body > button:hover {
+        background-color: #bf360c;
+      }
+
+      #listItem {
+        list-style: none;
+        width: 100%;
+        max-width: 360px;
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      #listItem li {
+        background-color: #fff;
+        padding: 12px 14px;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 1rem;
+      }
+
+      #listItem li button {
+        background-color: #ffebee;
+        color: #c62828;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+
+      #listItem li button:hover {
+        background-color: #c62828;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Food App</h2>
+    <input type="text" placeholder="Enter Food" id="name" /><br /><br />
+    <input type="number" placeholder="Enter Price" id="price" /><br /><br />
+    <button onclick="addFood()">Add Food</button>
+    <ul id="listItem"></ul>
+
+    <script>
+      let localData = JSON.parse(localStorage.getItem("food"));
+      let food = localData ? localData : [];
+      displayFood();
+
+      function addFood() {
+        console.log("function called");
+        let name = document.querySelector("#name").value;
+        let price = document.querySelector("#price").value;
+        const id = Date.now();
+        let collection = { name, price, id };
+        food.push(collection);
+        document.querySelector("#name").value = "";
+        document.querySelector("#price").value = "";
+        localStorage.setItem("food", JSON.stringify(food));
+        displayFood();
+      }
+
+      function displayFood() {
+        let list = document.querySelector("#listItem");
+        let collection = "";
+        for (let item of food) {
+          collection += `<li>${item.name} - ${item.price} <button onclick="deleteFood(${item.id})">Delete Food</button> </li>`;
+        }
+        listItem.innerHTML = collection;
+        console.log(food);
+      }
+
+      function deleteFood(id) {
+        food = food.filter((item) => item.id !== Number(id));
+        localStorage.setItem("food", JSON.stringify(food));
+        displayFood();
+      }
+    </script>
+  </body>
+</html>

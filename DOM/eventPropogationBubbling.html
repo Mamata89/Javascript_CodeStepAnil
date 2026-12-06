@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body id="body">
+    <div id="parent">
+      <button id="btn">Button</button>
+    </div>
+    <script>
+      //Example1:  Bubbling Phase
+      document.getElementById("btn").addEventListener("click", function () {
+        console.log("btn clciked");
+      });
+      document.getElementById("parent").addEventListener("click", function () {
+        console.log("Parent Clciked");
+      });
+      /*    
+      parent called 
+      btn called
+    */
+      //Example2: after adding id to <body>
+      document.getElementById("body").addEventListener("click", function () {
+        console.log("Body Clicked");
+      });
+      /*    
+      parent called 
+      btn called
+      Body Clicked
+    */
+    </script>
+  </body>
+</html>

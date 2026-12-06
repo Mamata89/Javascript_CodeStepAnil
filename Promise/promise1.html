@@ -1,0 +1,58 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="handleLogin()">Click</button>
+    <script>
+      function handleLogin() {
+        let name = "Arjun";
+        let email = "arjun@test.com";
+
+        const loginPromise = new Promise((resolve, reject) => {
+          resolve({ login: true, id: 100 });
+        });
+        loginPromise.then((result) => {
+          if (result.login) {
+            console.log("Go to profile page");
+          } else {
+            console.log("Try Again");
+          }
+        });
+      }
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="handleLogin()">Click</button>
+    <script>
+      function userLogin() {
+        return (promiseLogin = new Promise((resolve, reject) => {
+          resolve({ login: true, id: 100 });
+        }));
+      }
+
+      function handleLogin() {
+        const loginPromise = userLogin();
+        loginPromise.then((result) => {
+          if (result.login) {
+            console.log("Go To Profile Page");
+          } else {
+            console.log("Try Again");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

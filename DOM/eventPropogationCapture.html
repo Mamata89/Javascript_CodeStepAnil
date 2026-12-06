@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body id="body">
+    <div id="parent">
+      <button id="btn">Button</button>
+    </div>
+
+    <script>
+      document.getElementById("btn").addEventListener("click", function () {
+        console.log("Btn called");
+      });
+
+      document.getElementById("parent").addEventListener(
+        "click",
+        function () {
+          console.log("Parent called");
+        },
+        true,
+      );
+      /*
+        Parent called
+        Btn called
+      */
+      //After adding body without true
+      //   document.getElementById("body").addEventListener("click", function () {
+      //     console.log("Body Called");
+      //   });
+      /*
+        Parent called
+        Btn called
+        Body Called
+      */
+
+      //After adding body without true
+      document.getElementById("body").addEventListener(
+        "click",
+        function () {
+          console.log("Body Called");
+        },
+        true,
+      );
+      /*
+       Body Called
+       Parent called
+        Btn called
+      */
+    </script>
+  </body>
+</html>

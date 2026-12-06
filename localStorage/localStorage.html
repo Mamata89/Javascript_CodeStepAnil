@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <h1 id="heading">Heading</h1>
+    <input type="text" placeholder="Enter Palceholder" id="user-name" />
+    <button onclick="storeData()">Add</button> -->
+
+    <h1 id="heading">LocalStorage</h1>
+    <input id="task" type="text" placeholder="tell me the next task" />
+    <button onclick="store()">Store</button>
+    <button onclick="display()">Display</button>
+    <button onclick="clearData()">Clear</button>
+
+    <script>
+      // function showData() {
+      //   let localData = localStorage.getItem("user-name");
+      //   if (localData) {
+      //     document.querySelector("#heading").innerHTML = localData;
+      //   }
+      // }
+      // // showData();
+      // function storeData() {
+      //   let data = document.querySelector("#user-name").value;
+      //   localStorage.setItem("user-name", data);
+      //   showData();
+      //   // document.querySelector("#heading").innerHTML = data;
+      // }
+      function store() {
+        let task = document.querySelector("#task").value;
+        localStorage.setItem("task", task);
+      }
+      function display() {
+        let task = localStorage.getItem("task");
+        if (task) {
+          document.querySelector("#heading").innerHTML = task;
+        }
+      }
+      function clearData() {
+        console.log("called");
+
+        localStorage.removeItem("task");
+        document.querySelector("#heading").innerHTML = "Heading";
+      }
+
+      display();
+    </script>
+  </body>
+</html>

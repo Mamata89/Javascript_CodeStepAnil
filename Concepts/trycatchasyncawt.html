@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="getApicall()">API call</button>
+    <script>
+      async function getApicall() {
+        try {
+          const url = "https://jsonplaceholder.typicode.com/posts/1";
+          const response = await fetch(url);
+          const data = await response.json();
+          console.log("response", data);
+          alert("Succes of first api");
+        } catch (error) {
+          console.log(error.message);
+          alert(error.message, "Plase check the url");
+        } finally {
+          console.log("Clean your data ");
+        }
+        try {
+          const url = "https://jsonplaceholder.typicode.com/posts/1";
+          const response = await fetch(url);
+          const data = await response.json();
+          console.log(data);
+          alert("Success for second api");
+        } catch (error) {
+          console.log(error.message);
+          alert(error.message, "Plase check url in sec api");
+        } finally {
+          console.log("Clear data in sec api");
+        }
+      }
+    </script>
+  </body>
+</html>

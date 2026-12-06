@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- <button onclick="handleButton()">Normal Event</button> -->
+    <button id="btn">Event Listener Called</button>
+    <script>
+      function handleButton() {
+        console.log("handle function called");
+      }
+
+      //On one click multiple function called
+      //   document.addEventListener("click", function () {
+      //     console.log("first functiin called");
+      //   });
+      //   document.addEventListener("click", function () {
+      //     console.log("second function called");
+      //   });
+
+      //using arrow function
+      //   document.addEventListener("click", () => {
+      //     console.log("Arrow function called");
+      //   });
+
+      document.addEventListener("click", handleButton);
+    </script>
+  </body>
+</html>

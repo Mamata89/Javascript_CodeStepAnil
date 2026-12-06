@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Array Of Object</h1>
+    <ul id="user-list"></ul>
+    <script>
+      let users = [
+        { name: "anil", age: 29, email: "anil@test.com" },
+        { name: "sam", age: 25, email: "sam@test.com" },
+        { name: "peter", age: 34, email: "peter@test.com" },
+      ];
+
+      let list = document.getElementById("user-list");
+      list.innerHTML = "";
+
+      //   for (let user of users) {
+      //     list.innerHTML += `<li> Hello ,username is ${user.name} and age is ${user.age}</li>`;
+      //   }
+
+      //   users.map((user) => {
+      //     list.innerHTML += `<li> Hello ,username is ${user.name} and age is ${user.age}</li>`;
+      //   });
+
+      users.forEach((user) => {
+        list.innerHTML += `<li> Hello ,username is ${user.name} and age is ${user.age}</li>`;
+      });
+    </script>
+  </body>
+</html>

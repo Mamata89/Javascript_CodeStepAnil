@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="text" placeholder="Enter Name" id="name" /> <br /><br />
+    <input type="text" placeholder="Enter Email" id="email" /> <br /><br />
+    <input type="password" placeholder="Enter password" id="password" />
+    <br /><br />
+    <button type="submit" id="submit">Submit</button>
+
+    <script>
+      let name = document.querySelector("#name");
+      let email = document.querySelector("#email");
+      let password = document.querySelector("#password");
+
+      let submit = document.querySelector("#submit");
+      submit.disabled = true;
+
+      name.addEventListener("input", checkInputCall);
+      email.addEventListener("input", checkInputCall);
+      password.addEventListener("input", checkInputCall);
+
+      submit.addEventListener("click", function () {
+        console.log("function Called");
+        console.log("Data", {
+          name: name.value,
+          email: email.value,
+          password: password.value,
+        });
+      });
+
+      function checkInputCall() {
+        console.log("called");
+        if (name.value && email.value && password.value) {
+          submit.disabled = false;
+        } else {
+          submit.disabled = true;
+        }
+      }
+    </script>
+  </body>
+</html>

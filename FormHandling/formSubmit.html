@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="userForm" action="">
+      <input type="text" placeholder="Enter Name" name="name" /><br /><br />
+      <input type="text" placeholder="Enter Email" name="email" /><br /><br />
+      <input
+        type="password"
+        placeholder="Enter password"
+        name="password"
+      /><br /><br />
+      <button>Sign Up</button>
+    </form>
+    <script>
+      document.addEventListener("submit", (event) => {
+        event.preventDefault();
+        let form = document.querySelector("#userForm");
+        let formData = new FormData(form);
+        console.log("formData", formData);
+        for (let value of formData.entries()) {
+          console.log("value", value);
+          console.log("value[1]", value[1]);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<html>
+  <head>
+    <title>Debounce</title>
+    <script>
+      let timer;
+      function callAPI() {
+        console.log("api call done");
+      }
+      function handleSearch() {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+          callAPI();
+        }, 1000);
+      }
+    </script>
+  </head>
+
+  <body>
+    <h1>Debounce in JavaScript</h1>
+    <input
+      type="text"
+      onkeypress="handleSearch()"
+      placeholder="enter something for search"
+    />
+  </body>
+</html>

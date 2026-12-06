@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let name = "mamata moger";
+      function greet(string, value) {
+        console.log("string[0]", string[0]); // hello
+
+        console.log("val", value.toUpperCase()); // MAMATA MOGER
+
+        return string[0] + value.toUpperCase();
+      }
+      console.log(greet`hello ${name}`); // hello MAMATA MOGER
+    </script>
+  </body>
+</html>
